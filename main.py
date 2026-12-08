@@ -40,6 +40,9 @@ def main() -> int:
     if not line.strip():
         print("error: diary line is only whitespace", file=sys.stderr)
         return 1
+    if any(ord(ch) < 32 for ch in line):
+        print("error: diary line contains control characters", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
